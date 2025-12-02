@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Piedra, Papel, Tijera, Lagarto o Spock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        #contenedor {
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 15px 25px;
+            margin: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+        }
+        
+      #contador {
+  position: fixed; 
+  top: 10px;       
+  right: 10px;     
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
+} 
+
+        #jugar, #botonjugador2, #botonganar, #btnreiniciar {
+            background-color: #007bff;
+            color: white;
+        }
+
+        #jugar:hover, #botonjugador2:hover, #botonganar:hover, #btnreiniciar:hover {
+            background-color: #0056b3;
+        }
+        #contenedor button {
+            background-color: #ffffff;
+            border: 2px solid #007bff;
+            width: 140px;
+            height: 70px;
+        }
+
+        #contenedor button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .p, .h1 {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #Div2 {
+             display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+  <h1 id="contador">0-0</h1>
+<h1>Piedra, Papel, Tijera, Lagarto, Spock</h1>
+<p id="resultado"></p>
+<div id="contenedor"></div>
+<button id="jugar">Jugar</button> 
+<p id="info"></p>
+<div id="Div2"></div>
+
+<script>
+  let contador1=0;
+  let contador2=0;
+  let opcionjugador1 ="";
+  let opcionjugador2 = "";
+
+  const Div2 = document.getElementById("Div2"); 
+
+  const botonjugador2 = document.createElement("button");
+  botonjugador2.id = "botonjugador2";
+  botonjugador2.textContent = "Siguiente turno";
+  Div2.appendChild(botonjugador2);
+  botonjugador2.style.display = "none";
+
+  const botonganar = document.createElement("button");
+  botonganar.id = "botonganar";
+  botonganar.textContent = "Resultado";
+  Div2.appendChild(botonganar);
+  botonganar.style.display = "none";
+
+  const btnreiniciar = document.createElement("button");
+  btnreiniciar.id = "btnreiniciar";
+  btnreiniciar.textContent = "Volver a jugar";
+  Div2.appendChild(btnreiniciar);
+  btnreiniciar.style.display = "none";
+
+  document.getElementById("jugar").addEventListener("click", function() {       
+      turno1();
+  }); 
+
+  botonjugador2.addEventListener("click", function() {
+      ocultarBoton(botonjugador2); 
+      const contenedor = document.getElementById("contenedor");
+      contenedor.innerHTML = "";
+      turno2();
+  });
+
+  botonganar.addEventListener("click", function() {
+      ocultarBoton(botonganar); 
+      const contenedor = document.getElementById("contenedor");
+      contenedor.innerHTML = "";
+      ganador();
+     
+  });
+
+   btnreiniciar.addEventListener("click", function() {
+    reiniciar();
+  });
+
+  function mostrarBoton(boton) {
+      boton.style.display = "block";
+  }
+  function ocultarBoton(boton) {
+      boton.style.display = "none";
+  }
+
+  function turno1 (){
+    ocultarBoton(jugar)
+    document.getElementById("info").textContent = "¡Jugador 1, asegurate que el jugador 2 no vea la pantalla mientras escojes!";
+      const opciones = ["piedra","papel","tijera","lagarto","spock"];
+      const contenedor = document.getElementById("contenedor");
+      contenedor.innerHTML = "";
+
+      opciones.forEach(opcion => {          
+          const botonopcion = document.createElement("button");
+          botonopcion.textContent = opcion;
+
+          botonopcion.addEventListener("click", function() {
+              opcionjugador1 = opcion;
+              document.getElementById("resultado").textContent = "Seleccionaste: " + opcionjugador1;
+              mostrarBoton(botonjugador2); 
+              
+          });
+          contenedor.appendChild(botonopcion);
+      });
+  }
+
+  function turno2 (){
+      document.getElementById("info").textContent = "¡Jugador 2, asegurate que el jugador 1 no vea la pantalla mientras escojes!";
+      const opciones = ["piedra","papel","tijera","lagarto","spock"];
+      const contenedor = document.getElementById("contenedor");
+      const resultado = document.getElementById("resultado");
+      const botonjugar = document.getElementById("jugar");
+      ocultarBoton(botonjugar); 
+      contenedor.innerHTML = "";
+      resultado.innerHTML = "";
+      opciones.forEach(opcion => {          
+          const botonopcion = document.createElement("button");
+          botonopcion.textContent = opcion;
+
+          botonopcion.addEventListener("click", function() {
+              opcionjugador2 = opcion;
+              document.getElementById("resultado").textContent = "Seleccionaste: " + opcionjugador2;
+              mostrarBoton(botonganar); 
+          });
+          contenedor.appendChild(botonopcion);
+      });
+  }
+
+function ganador(){
+   if (opcionjugador1 === opcionjugador2) {  
+     document.getElementById("resultado").textContent = "¡Empate!: el jugador 1 escogió: " + opcionjugador1 + " y el 2: " + opcionjugador2;
+   }
+   else if (
+     opcionjugador1 === "piedra"  && ["tijera","lagarto"].includes(opcionjugador2) ||
+     opcionjugador1 === "papel"   && ["piedra","spock"].includes(opcionjugador2)  ||
+     opcionjugador1 === "tijera"  && ["papel","lagarto"].includes(opcionjugador2) ||
+     opcionjugador1 === "lagarto" && ["spock","papel"].includes(opcionjugador2)   ||
+     opcionjugador1 === "spock"   && ["tijera","piedra"].includes(opcionjugador2)
+   ) {
+     document.getElementById("resultado").textContent = "¡Gana el jugador 1!: " + opcionjugador1 + " vence a " + opcionjugador2;
+     contador1 = (contador1+1);
+   } 
+   else {
+     document.getElementById("resultado").textContent = "¡Gana el jugador 2!: " + opcionjugador2 + " vence a " + opcionjugador1;
+     contador2 = (contador2+1);
+   }
+     document.getElementById("contador").textContent = contador1 + "-" + contador2;
+     document.getElementById("info").textContent = "";
+    mostrarBoton(btnreiniciar);
+}
+
+function reiniciar()
+{
+  ocultarBoton(btnreiniciar);
+    const contenedor = document.getElementById("contenedor");
+      const resultado = document.getElementById("resultado");
+  contenedor.innerHTML = "";
+      resultado.innerHTML = "";
+      opcionjugador1 = "";
+      opcionjugador2 = "";
+    
+      turno1();
+}
+</script>
+</body>
+</html>
